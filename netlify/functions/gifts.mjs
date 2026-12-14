@@ -2,30 +2,22 @@
 import { getStore } from "@netlify/blobs";
 import { randomBytes } from "node:crypto";
 
-const headers = {
-  "Content-Type": "application/json; charset=utf-8",
-  "Cache-Control": "no-store"
-};
-
-const json = (statusCode, body) => ({
-  statusCode,
-  headers,
-  body: JSON.stringify(body)
-});
-
-export const handler = async (event) => {
+export default async (request) => {
   const store = getStore("momentos-para-ti-regalos");
 
-  if (event.httpMethod === "POST") {
+  const respond = (data, status = 200) =>
+    Response.json(data, { status });
+
+  if (request.method === "POST") {
     try {
-      const gift = JSON.parse(event.body || "{}");
+      const gift = await request.json();
 
       if (!gift.to || !gift.message || !Number.isFinite(gift.unlock) || !gift.tz) {
-        return json(400, { error: "Faltan datos obligatorios." });
+        return respond({ error: "Faltan datos obligatorios." }, 400);
       }
 
       if (JSON.stringify(gift).length > 650000) {
-        return json(413, { error: "La fotografía o el mensaje son demasiado grandes." });
+        return respond({ error: "El regalo es demasiado grande." }, 413);
       }
 
       let id;
@@ -34,31 +26,33 @@ export const handler = async (event) => {
       } while (await store.get(id));
 
       await store.setJSON(id, gift);
-      return json(201, { id });
 
+      return respond({ id }, 201);
     } catch (error) {
       console.error(error);
-      return json(500, { error: "No pudimos guardar el regalo." });
+      return respond({ error: "No se pudo guardar el regalo." }, 500);
     }
   }
 
-  if (event.httpMethod === "GET") {
-    const id = (event.queryStringParameters?.id || "").toUpperCase();
-
-    if (!/^[A-F0-9]{8}$/.test(id)) {
-      return json(400, { error: "Código no válido." });
-    }
-
+  if (request.method === "GET") {
     try {
+      const url = new URL(request.url);
+      const id = (url.searchParams.get("id") || "").toUpperCase();
+
+      if (!/^[A-F0-9]{8}$/.test(id)) {
+        return respond({ error: "Código no válido." }, 400);
+      }
+
       const gift = await store.get(id, { type: "json" });
+
       return gift
-        ? json(200, { gift })
-        : json(404, { error: "No encontramos ese regalo." });
+        ? respond({ gift })
+        : respond({ error: "Regalo no encontrado." }, 404);
     } catch (error) {
       console.error(error);
-      return json(500, { error: "No pudimos cargar el regalo." });
+      return respond({ error: "No se pudo cargar el regalo." }, 500);
     }
   }
 
-  return json(405, { error: "Método no permitido." });
+  return respond({ error: "Método no permitido." }, 405);
 };
