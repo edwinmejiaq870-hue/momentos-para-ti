@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241416">
+<title>Momentos para ti | Crea un regalo digital</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap');
+:root{--bg:#1b1011;--panel:#fff9f0;--rose:#b85e73;--wine:#682c3c;--gold:#c69b66;--ink:#392326;--muted:#8c7372}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#48272c 0,#1b1011 58%);color:#f8e9df;font-family:'DM Sans',sans-serif;min-height:100vh}
+header{text-align:center;padding:44px 18px 26px}
+.brand{font:clamp(42px,8vw,68px) 'Great Vibes',cursive;color:#f2c7c6;margin:0;text-shadow:0 4px 22px #d87d8b44}
+header p{max-width:600px;margin:10px auto;color:#e5c9bd;line-height:1.6}
+.wrap{width:min(1100px,calc(100% - 28px));margin:0 auto 55px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:22px;align-items:start}
+.panel{background:var(--panel);color:var(--ink);border-radius:22px;padding:clamp(20px,4vw,32px);box-shadow:0 20px 55px #0005}
+h2{font:600 26px 'Playfair Display',serif;margin:0 0 8px;color:var(--wine)}
+.intro{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:600;margin:15px 0 7px}
+input,textarea,select{width:100%;border:1px solid #e3d1c8;background:#fffdfa;border-radius:10px;padding:12px 13px;font:14px 'DM Sans',sans-serif;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #b85e7320}
+textarea{min-height:145px;resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
+.filebox{border:1.5px dashed #d8b7b4;border-radius:13px;padding:16px;text-align:center;background:#fffdf9}
+.filebox input{border:0;padding:5px;background:transparent}
+button,.btn{border:0;border-radius:999px;padding:13px 19px;background:linear-gradient(135deg,#9b4058,#c46d7d);color:white;font:600 13px 'DM Sans',sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 18px #9b405833}
+button:hover,.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{width:100%;margin-top:22px}
+.preview{position:sticky;top:16px}
+.preview-top{text-align:center;margin-bottom:17px}
+.preview-top small{letter-spacing:.16em;text-transform:uppercase;color:#e6b9b5;font-size:10px}
+.preview-top h2{color:#f5ded4;font:italic 25px 'Playfair Display',serif;margin:5px 0}
+.envelope-wrap{height:205px;display:grid;place-items:center;perspective:900px}
+.envelope{width:min(100%,360px);height:180px;position:relative;filter:drop-shadow(0 15px 18px #0008)}
+.env-back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(145deg,#e7b7ac,#a95764)}
+.env-front{position:absolute;inset:0;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#d99b99,#a95160);border-radius:8px}
+.env-flap{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 62%);background:linear-gradient(145deg,#f0c9bb,#c47c7c);transform-origin:top;transition:transform 1s;z-index:2}
+.seal{position:absolute;z-index:3;top:48%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#df8291,#85283f);border:2px solid #efb7ae;color:#ffe7df;font-size:29px;transition:.4s}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.preview-name{font:36px 'Great Vibes',cursive;color:#f3c6c5;text-align:center;margin:0}
+.preview-copy{color:#e9d0c5;text-align:center;font-size:12px;line-height:1.5;min-height:36px}
+.preview-photo{width:100%;max-height:210px;object-fit:contain;background:#2a1b1c;border-radius:10px;display:none;margin:10px auto}
+.preview-date{text-align:center;font-size:11px;color:#e6b9b5}
+.result{display:none;margin-top:18px;padding:15px;background:#f7eee4;border:1px solid #e5d2c5;border-radius:14px;color:var(--ink)}
+.result code{display:block;overflow-wrap:anywhere;font-size:11px;color:#734052;margin:10px 0}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap}
+.result-actions button{flex:1;min-width:120px}
+.secondary{background:#6f4851}
+.note{font-size:11px;color:#9b7c79;line-height:1.5;margin-top:15px}
+footer{text-align:center;color:#b9958f;font-size:11px;padding:0 15px 28px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}.preview{position:static;grid-row:1}.row{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.row{grid-template-columns:1fr}.panel{padding:19px}.envelope-wrap{height:180px}.envelope{height:155px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">Momentos para ti ♡</p>
+  <p>Hay sentimientos que merecen una forma especial de expresarse.<br>Crea una carta digital, guárdala para un momento especial y compártela con alguien importante.</p>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>Diseña tu regalo</h2>
+    <p class="intro">Completa los detalles. Podrás revisar cómo se verá antes de crear el enlace.</p>
+    <form id="giftForm" novalidate>
+      <label for="recipient">¿Para quién es? (nombre o apodo) *</label>
+      <input id="recipient" maxlength="45" placeholder="Ej. Mi cielo, Bri, Amor..." required>
+      <div class="row">
+        <div><label for="sender">¿De parte de quién?</label><input id="sender" maxlength="45" placeholder="Tu nombre o apodo"></div>
+        <div><label for="theme">Estilo de carta</label><select id="theme"><option value="vintage">Vintage romántico</option><option value="rose">Rosa elegante</option><option value="night">Noche especial</option></select></div>
+      </div>
+      <label for="message">Escribe tu mensaje *</label>
+      <textarea id="message" maxlength="5000" placeholder="Escribe aquí eso que quieres decirle..." required></textarea>
+      <div class="hint">Tu texto se mostrará respetando los saltos de línea. Máximo 5.000 caracteres.</div>
+      <label for="photo">Añade una fotografía (opcional)</label>
+      <div class="filebox"><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">JPG, PNG o WEBP. Recomendado: menos de 1 MB para que el enlace sea fácil de compartir.</div></div>
+      <div class="row">
+        <div><label for="unlockDate">Fecha de apertura *</label><input id="unlockDate" type="date" required></div>
+        <div><label for="unlockTime">Hora de apertura *</label><input id="unlockTime" type="time" value="00:00" required></div>
+      </div>
+      <label for="timezone">Zona horaria</label>
+      <select id="timezone"><option value="America/Guayaquil">Ecuador (hora de Guayaquil)</option><option value="America/Bogota">Colombia (Bogotá)</option><option value="America/Lima">Perú (Lima)</option><option value="America/Mexico_City">México (Ciudad de México)</option><option value="Europe/Madrid">España (Madrid)</option><option value="America/Argentina/Buenos_Aires">Argentina (Buenos Aires)</option></select>
+      <div class="hint">La fecha y hora se guardan con la zona horaria seleccionada.</div>
+      <button class="primary" id="createGiftBtn" type="submit">Crear mi regalo y obtener enlace ♡</button>
+      <p id="formError" role="alert" style="display:none;color:#9b304b;font-size:13px;line-height:1.5;margin:12px 0 0"></p>
+    </form>
+    <div class="result" id="result">
+      <strong>¡Tu regalo está preparado!</strong>
+      <p class="hint">Comparte este enlace. La otra persona verá la cuenta regresiva y podrá abrir la carta cuando llegue la fecha.</p>
+      <code id="shareUrl"></code>
+      <div class="result-actions">
+        <button type="button" id="copyBtn">Copiar enlace</button>
+        <button type="button" class="secondary" id="waBtn">Compartir por WhatsApp</button>
+      </div>
+      <p class="note">El enlace abre directamente el regalo. Los datos se guardan en el servidor y el enlace solo contiene un código corto.</p>
+    </div>
+  </section>
+
+  <aside class="preview" id="creatorPreview">
+    <div class="preview-top"><small>Una sorpresa hecha por ti</small><h2>Así va tomando forma...</h2></div>
+    <div class="panel" style="background:linear-gradient(145deg,#321d20,#1d1213);color:#f8e9df;border:1px solid #8c4a55">
+      <div class="envelope-wrap"><div class="envelope"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♡</div></div></div>
+      <p class="preview-name" id="prevName">Para alguien especial</p>
+      <p class="preview-copy" id="prevMessage">Tu mensaje aparecerá aquí mientras lo escribes...</p>
+      <img id="prevPhoto" class="preview-photo" alt="Vista previa de tu fotografía">
+      <p class="preview-date" id="prevDate">Una fecha especial te espera ♡</p>
+    </div>
+  </aside>
+  <section class="panel recipient-view" id="recipientView" style="display:none;grid-column:1/-1;text-align:center;background:linear-gradient(145deg,#321d20,#1d1213);color:#f8e9df;border:1px solid #8c4a55">
+    <p class="preview-top"><small>ALGO ESPECIAL TE ESPERA</small></p>
+    <h2 id="giftHeading" style="color:#f5ded4;font:italic 30px 'Playfair Display',serif">Un regalo para ti ♡</h2>
+    <p id="giftIntro" style="color:#e9d0c5">Alguien preparó algo especialmente para ti.</p>
+    <div class="envelope-wrap" style="height:235px"><div class="envelope" id="giftEnvelope"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♡</div></div></div>
+    <div id="countdownBox">
+      <p style="color:#e9c5c1;margin:0 0 8px">Podrás abrir tu regalo en...</p>
+      <div id="countdown" style="font:600 clamp(25px,5vw,42px 'Playfair Display',serif);color:#f4c7c5;letter-spacing:.04em">-- días · --:--:--</div>
+      <p id="unlockLabel" class="preview-date"></p>
+    </div>
+    <button id="openGiftBtn" style="display:none;margin:18px auto 0;padding:15px 28px">Abrir mi regalo ♡</button>
+    <div id="openedLetter" style="display:none;margin:28px auto 0;max-width:900px;text-align:left">
+      <img id="giftPhoto" alt="Fotografía del regalo" style="display:none;width:100%;max-height:560px;object-fit:contain;background:#201516;border-radius:12px;margin:0 auto 20px">
+      <article style="background:#fff4e6;color:#392326;border-radius:8px;padding:clamp(22px,5vw,48px);box-shadow:0 12px 35px #0006">
+        <h2 id="letterTitle" style="font:italic 38px 'Great Vibes',cursive;color:#713548;margin:0 0 16px">Hola ♡</h2>
+        <p id="letterMessage" style="white-space:pre-wrap;line-height:1.85;font:16px 'Playfair Display',serif"></p>
+        <p id="letterSignature" style="font:italic 27px 'Great Vibes',cursive;text-align:right;color:#854455;margin:24px 0 0"></p>
+      </article>
+    </div>
+    <p id="giftError" style="display:none;color:#ffc6c6"></p>
+  </section>
+</main>
+<footer>Momentos para ti · Un pequeño detalle puede convertirse en un recuerdo enorme. ♡</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let selectedImage = "";
+function updatePreview(){
+  $("prevName").textContent = "Para " + ($("recipient").value.trim() || "alguien especial");
+  const msg = $("message").value.trim();
+  $("prevMessage").textContent = msg ? (msg.length > 180 ? msg.slice(0,180)+"…" : msg) : "Tu mensaje aparecerá aquí mientras lo escribes...";
+  const date = $("unlockDate").value, time = $("unlockTime").value;
+  $("prevDate").textContent = date ? `Se abrirá el ${date} a las ${time || "00:00"} · ${$("timezone").selectedOptions[0].text}` : "Una fecha especial te espera ♡";
+}
+function showRecipient(gift){
+  $("giftForm").closest(".panel").style.display="none";
+  $("creatorPreview").style.display="none";
+  $("recipientView").style.display="block";
+  document.querySelector("header").style.display="none";
+  document.querySelector("footer").style.display="none";
+  document.querySelector(".wrap").style.width="min(900px,calc(100% - 24px))";
+  document.querySelector(".wrap").style.display="block";
+  $("giftHeading").textContent=`Un regalo para ${gift.to} ♡`;
+  $("giftIntro").textContent="Alguien preparó estas palabras especialmente para ti.";
+  $("unlockLabel").textContent="Se abrirá el "+new Intl.DateTimeFormat("es",{dateStyle:"long",timeStyle:"short",timeZone:gift.tz}).format(new Date(gift.unlock))+" · "+gift.tz;
+  function reveal(){
+    $("countdownBox").style.display="none";
+    $("openGiftBtn").style.display="inline-block";
+    $("giftIntro").textContent="Ha llegado el momento. Hay algo bonito esperándote.";
+  }
+  function tick(){
+    const remaining=gift.unlock-Date.now();
+    if(remaining<=0){$("countdown").textContent="¡Ha llegado el momento!";reveal();return;}
+    const s=Math.floor(remaining/1000),days=Math.floor(s/86400),hours=Math.floor(s%86400/3600),mins=Math.floor(s%3600/60),secs=s%60;
+    $("countdown").textContent=`${days} días · ${String(hours).padStart(2,"0")}:${String(mins).padStart(2,"0")}:${String(secs).padStart(2,"0")}`;
+  }
+  tick();const timer=setInterval(()=>{tick();if(Date.now()>=gift.unlock)clearInterval(timer)},1000);
+  if(gift.photo){$("giftPhoto").src=gift.photo;$("giftPhoto").style.display="block";}
+  $("letterTitle").textContent=`Hola ${gift.to}, ♡`;
+  $("letterMessage").textContent=gift.message;
+  $("letterSignature").textContent=gift.from?`Con cariño, ${gift.from} ♡`:"Con mucho cariño ♡";
+  $("openGiftBtn").addEventListener("click",()=>{
+    $("openGiftBtn").disabled=true;
+    $("giftEnvelope").classList.add("open");
+    $("giftEnvelope").animate([{transform:"scale(1)"},{transform:"scale(1.06) rotate(-2deg)"},{transform:"scale(.96) rotate(1deg)"},{transform:"scale(1)"}],{duration:900,easing:"ease-in-out"});
+    setTimeout(()=>{
+      $("openedLetter").style.display="block";
+      $("openedLetter").animate([{opacity:0,transform:"translateY(24px) scale(.98)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:1000,easing:"ease-out"});
+      $("giftIntro").textContent="Unas palabras preparadas especialmente para ti. ♡";
+      $("openedLetter").scrollIntoView({behavior:"smooth",block:"start"});
+    },950);
+  });
+}
+["recipient","message","unlockDate","unlockTime","timezone"].forEach(id => $(id).addEventListener("input",updatePreview));
+$("photo").addEventListener("change", async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){alert("Elige una imagen JPG, PNG o WEBP.");e.target.value="";return;}
+  if(f.size>350*1024){alert("La imagen supera 350 KB. Reduce su tamaño para que el enlace se pueda crear y compartir correctamente.");e.target.value="";return;}
+  selectedImage=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});
+  $("prevPhoto").src=selectedImage;$("prevPhoto").style.display="block";
+});
+function zonedDateToUtc(date,time,tz){
+  const [y,m,d]=date.split("-").map(Number),[hh,mm]=time.split(":").map(Number);
+  const guess=Date.UTC(y,m-1,d,hh,mm);
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(guess));
+  const v={};parts.forEach(p=>v[p.type]=p.value);
+  const asUtc=Date.UTC(+v.year,+v.month-1,+v.day,+v.hour,+v.minute);
+  return guess-(asUtc-guess);
+}
+function encodeGift(gift){return btoa(unescape(encodeURIComponent(JSON.stringify(gift)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+$("giftForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const error=$("formError"), button=$("createGiftBtn");
+  error.style.display="none"; error.textContent="";
+  try {
+    const name=$("recipient").value.trim();
+    const message=$("message").value.trim();
+    const date=$("unlockDate").value;
+    const time=$("unlockTime").value;
+    const tz=$("timezone").value;
+    if(!name) throw new Error("Escribe el nombre o apodo de la persona que recibirá el regalo.");
+    if(!message) throw new Error("Escribe el mensaje que quieres dedicarle.");
+    if(!date||!time) throw new Error("Selecciona la fecha y la hora de apertura.");
+    const unlock=zonedDateToUtc(date,time,tz);
+    if(!Number.isFinite(unlock)||unlock<=Date.now()) throw new Error("La fecha y hora deben ser posteriores al momento actual.");
+    const gift={v:2,to:name,from:$("sender").value.trim(),message,photo:selectedImage,theme:$("theme").value,unlock,tz,created:Date.now()};
+    button.disabled=true; button.textContent="Preparando tu regalo...";
+    const response=await fetch("/api/gifts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(gift)});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(result.error||"No se pudo guardar el regalo. Inténtalo de nuevo.");
+    const url=location.origin+"/g/"+result.id;
+    $("shareUrl").textContent=url;
+    $("result").style.display="block";
+    $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+    $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(url);$("copyBtn").textContent="¡Copiado!";}catch{prompt("Copia tu enlace:",url);}};
+    $("waBtn").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("Te preparé un regalo especial ♡ Ábrelo aquí: "+url),"_blank");
+  } catch(err) {
+    error.textContent=err&&err.message?err.message:"Ocurrió un error al crear el regalo.";
+    error.style.display="block";
+  } finally {
+    button.disabled=false; button.textContent="Crear mi regalo y obtener enlace ♡";
+  }
+});
+
+// Si la dirección es /g/CODIGO, recupera el regalo guardado en el servidor.
+const pathParts=location.pathname.split("/").filter(Boolean);
+if(pathParts[0]==="g" && pathParts[1]){
+  (async()=>{
+    try{
+      const response=await fetch("/api/gifts?id="+encodeURIComponent(pathParts[1]));
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.gift) throw new Error(result.error||"No encontramos este regalo.");
+      showRecipient(result.gift);
+    }catch(err){
+      $("giftForm").closest(".panel").style.display="none";
+      $("creatorPreview").style.display="none";
+      $("recipientView").style.display="block";
+      $("giftError").style.display="block";
+      $("giftError").textContent=err.message||"Este enlace no es válido o el regalo ya no está disponible.";
+    }
+  })();
+}else{updatePreview();}
+</script>
+</body>
+</html>

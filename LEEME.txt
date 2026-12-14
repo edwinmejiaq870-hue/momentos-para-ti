@@ -1,0 +1,12 @@
+MOMENTOS PARA TI — versión con enlaces cortos
+
+IMPORTANTE: esta versión necesita Netlify Functions y Netlify Blobs. No basta con arrastrar solamente index.html a Netlify Drop.
+
+Para publicarla:
+1. Sube TODO el contenido de esta carpeta a un repositorio privado o público de GitHub.
+2. En Netlify, selecciona Add new project > Import an existing project y conecta ese repositorio.
+3. Netlify detectará netlify.toml y la función. El archivo package.json instala @netlify/blobs.
+4. En el sitio publicado, abre Project configuration > Build & deploy > Functions y verifica que la función gifts esté desplegada. Netlify Blobs se habilita desde la función al primer uso en un sitio desplegado.
+5. Prueba creando un regalo. El enlace tendrá formato /g/XXXXXXXX.
+
+Cada regalo se guarda en Netlify Blobs. No borres la función ni netlify.toml.

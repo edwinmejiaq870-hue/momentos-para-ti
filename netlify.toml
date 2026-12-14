@@ -1,0 +1,12 @@
+[build]
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/gifts"
+  to = "/.netlify/functions/gifts"
+  status = 200
+
+[[redirects]]
+  from = "/g/*"
+  to = "/index.html"
+  status = 200
